@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Radar Chart</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    background: #f8f1e6;
+    font-family: Arial, sans-serif;
+  }
+
+  .card {
+    width: 420px;
+    margin: 30px auto;
+    background: #fffaf2;
+    border: 1.5px solid #e2c58f;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(120, 80, 30, 0.15);
+  }
+
+  .title {
+    display: inline-block;
+    background: linear-gradient(90deg, #b87923, #d6a346);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 15px;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+
+  .legend {
+    font-size: 12px;
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 15px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="title">3. RADAR (SPIDER) CHART</div>
+
+  <canvas id="radarChart"></canvas>
+
+  <div class="legend">
+    <div><b>PE:</b> Performance Expectancy</div>
+    <div><b>FC:</b> Facilitating Conditions</div>
+    <div><b>EE:</b> Effort Expectancy</div>
+    <div><b>SE:</b> Self-Efficacy</div>
+    <div><b>A:</b> Attitude</div>
+    <div><b>AC:</b> Anxiety / Comfort</div>
+    <div><b>SI:</b> Social Influence</div>
+    <div><b>BI:</b> Behavioral Intention</div>
+  </div>
+</div>
+
+<script>
+const ctx = document.getElementById('radarChart');
+
+new Chart(ctx, {
+  type: 'radar',
+  data: {
+    labels: [
+      'SI\n4.57',
+      'FC\n4.49',
+      'SE\n4.48',
+      'AC\n4.54',
+      'BI\n4.53',
+      'A\n4.37',
+      'PE\n4.48',
+      'EE\n4.55'
+    ],
+    datasets: [{
+      data: [4.57, 4.49, 4.48, 4.54, 4.53, 4.37, 4.48, 4.55],
+      borderColor: '#c08a27',
+      backgroundColor: 'rgba(212, 162, 76, 0.15)',
+      pointBackgroundColor: '#c08a27',
+      pointBorderColor: '#c08a27',
+      borderWidth: 3,
+      pointRadius: 4
+    }]
+  },
+  options: {
+    plugins: {
+      legend: {
+        display: false
+      }
+    },
+    scales: {
+      r: {
+        min: 0,
+        max: 5,
+        ticks: {
+          stepSize: 1,
+          backdropColor: 'transparent',
+          color: '#333'
+        },
+        grid: {
+          color: '#e2d2b5'
+        },
+        angleLines: {
+          color: '#e2d2b5'
+        },
+        pointLabels: {
+          color: '#2d1b10',
+          font: {
+            size: 14,
+            weight: 'bold'
+          }
+        }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
